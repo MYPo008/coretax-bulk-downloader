@@ -3,7 +3,7 @@
 Chrome Extension untuk memindai halaman aktif Coretax DJP (`https://coretaxdjp.pajak.go.id/`) dan melakukan **Download Massal PDF** sekali klik dengan Checkbox.
 
 **Developer:** Create By [Miko Yakob Pontoh](https://www.facebook.com/mikoyakobpontoh)  
-**Versi Terbaru:** `v2.1.0`
+**Versi Terbaru:** `v2.1.1`
 
 ## 8 Dokumen yang Didukung (Auto-Detect)
 1. **Faktur Pajak Masukan** (e-Faktur)
