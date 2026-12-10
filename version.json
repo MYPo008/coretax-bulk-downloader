@@ -1,0 +1,25 @@
+{
+  "version": "2.1.0",
+  "release_date": "2026-12-10",
+  "changelog": [
+    "Dukungan Auto-Detect 8 Modul Coretax (Faktur Masukan/Keluaran, BPPU, BP21, BP26, BP A1, BP A2, SPT)",
+    "Sistem Auto-Update otomatis via GitHub (Notifikasi + 1-Klik Update langsung ke folder user)",
+    "Tampilan Native Chrome Side Panel & Modal Informasi 2 kolom + QRIS Donasi"
+  ],
+  "zip_download_url": "https://github.com/MYPo008/coretax-bulk-downloader/releases/latest/download/coretax-bulk-downloader.zip",
+  "raw_base_url": "https://raw.githubusercontent.com/MYPo008/coretax-bulk-downloader/main/extension/",
+  "files": [
+    "manifest.json",
+    "background.js",
+    "content.js",
+    "content.css",
+    "sidepanel.html",
+    "sidepanel.js",
+    "UPDATE_ADDON.bat",
+    "README.txt",
+    "icons/icon16.png",
+    "icons/icon48.png",
+    "icons/icon128.png",
+    "icons/qris-donasi.png"
+  ]
+}
