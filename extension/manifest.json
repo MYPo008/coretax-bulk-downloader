@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Coretax Bulk Downloader (All-in-One)",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Aktif Panel Sidebar All-in-One untuk scan & download massal Faktur Pajak Masukan/Keluaran, BPPU, BP21, BP26, BP A1, BP A2, dan SPT di Coretax DJP. Create By Miko Yakob Pontoh.",
   "icons": {
     "16": "icons/icon16.png",
