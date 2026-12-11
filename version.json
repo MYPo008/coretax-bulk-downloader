@@ -1,10 +1,10 @@
 {
-  "version": "2.2.2",
+  "version": "2.2.3",
   "release_date": "2026-12-11",
   "changelog": [
-    "v2.2.2: Side Panel kini selalu aktif (enabled: true) sehingga tetap bisa dibuka pada halaman web apa pun",
-    "v2.2.2: Modal Error Overlay (Akses Ditolak) berlatar buram mengunci seluruh tombol & input area kerja (inert + disabled) saat berada di luar Coretax DJP beserta tombol pintas Buka Coretax DJP Sekarang",
-    "v2.2.2: Area Footer (Cek Update & About Us) serta Banner Auto-Update GitHub tetap aktif dan bisa diklik kapan saja di luar overlay Modal Error",
+    "v2.2.3: Kontrol Hybrid Zoom Side Panel — otomatis mengikuti zoom tab browser (75%-130%) dengan tombol cepat Auto/Fix & +/- di header serta dukungan Ctrl+Scroll dan Ctrl+0",
+    "v2.2.3: Penyempurnaan viewport Side Panel (#appShell) agar footer, Modal Error, dan Modal About Us tetap presisi di semua skala zoom tanpa double scrollbar",
+    "v2.2.2: Side Panel selalu aktif (enabled: true), Modal Error Overlay (Akses Ditolak) dengan inert + disabled pada area kerja, serta Footer & Banner Auto-Update tetap aktif di luar overlay",
     "v2.2.1: Perbaikan Auto-Crop QRIS Donasi, UPDATE_ADDON.bat dinamis, dan Modal About Us 2 kolom"
   ],
   "zip_download_url": "https://github.com/MYPo008/coretax-bulk-downloader/releases/latest/download/coretax-bulk-downloader.zip",
