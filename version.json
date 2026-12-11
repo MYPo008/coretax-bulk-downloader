@@ -1,13 +1,13 @@
 {
-  "version": "2.2.0",
+  "version": "2.2.1",
   "release_date": "2026-12-11",
   "changelog": [
-    "v2.2.0: Fitur Baru Download Per Masa (Auto-Pagination & Smart Filter Adapter untuk 8 Modul)",
-    "v2.2.0: Auto-Split 100 PDF per ZIP + Memory Flush + Cool-down 6 detik antar Part",
-    "v2.2.0: Sistem Checkpoint & Auto-Resume otomatis jika proses terhenti",
-    "v2.2.0: Selektor presisi RPP Dropdown (.p-paginator) & Tombol Next (.p-paginator-icon.pi.pi-angle-right)"
+    "v2.2.1: Perbaikan Auto-Crop QRIS Donasi (otomatis mengambil kotak QR saja tanpa poster)",
+    "v2.2.1: Pembaruan skrip batch UPDATE_ADDON.bat ke v2.2.1 (membaca version.json secara dinamis)",
+    "v2.2.1: Pemulihan struktur lengkap sidepanel.html + Modal About Us 2 kolom di footer",
+    "v2.2.0: Fitur Download Per Masa (Auto-Pagination, Auto-Split 100 PDF/ZIP + Cool-down 6 dtk & Checkpoint Resume)"
   ],
-  "zip_download_url": "https://github.com/MYPo008/coretax-bulk-downloader/releases/latest/download/coretax-bulk-downloader-v2.2.0.zip",
+  "zip_download_url": "https://github.com/MYPo008/coretax-bulk-downloader/releases/latest/download/coretax-bulk-downloader-v2.2.1.zip",
   "raw_base_url": "https://raw.githubusercontent.com/MYPo008/coretax-bulk-downloader/main/extension/",
   "files": [
     "manifest.json",
