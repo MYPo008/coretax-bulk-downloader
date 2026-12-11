@@ -1,11 +1,12 @@
 {
-  "version": "2.2.3",
+  "version": "2.2.4",
   "release_date": "2026-12-11",
   "changelog": [
-    "v2.2.3: Kontrol Hybrid Zoom Side Panel — otomatis mengikuti zoom tab browser (75%-130%) dengan tombol cepat Auto/Fix & +/- di header serta dukungan Ctrl+Scroll dan Ctrl+0",
-    "v2.2.3: Penyempurnaan viewport Side Panel (#appShell) agar footer, Modal Error, dan Modal About Us tetap presisi di semua skala zoom tanpa double scrollbar",
-    "v2.2.2: Side Panel selalu aktif (enabled: true), Modal Error Overlay (Akses Ditolak) dengan inert + disabled pada area kerja, serta Footer & Banner Auto-Update tetap aktif di luar overlay",
-    "v2.2.1: Perbaikan Auto-Crop QRIS Donasi, UPDATE_ADDON.bat dinamis, dan Modal About Us 2 kolom"
+    "v2.2.4: Notifikasi sukses + Suara Chime & Bicara TTS Bahasa Indonesia (\"Download Massal PDF Sukses!\" / \"Download Massal ZIP Sukses!\") dilengkapi tombol Mute/Unmute (🔊/🔇)",
+    "v2.2.4: Penamaan otomatis PDF individu & PDF di dalam ZIP dengan prefix Nama WP Lawan Transaksi (Nama_WP_[nama_original_CoreTax].pdf)",
+    "v2.2.4: Penambahan stempel [Tanggal_Jam] sebelum .zip pada semua file hasil Download ZIP & Per Masa (contoh: Coretax_BPPU_2026-12-11_14-35-08.zip)",
+    "v2.2.3: Kontrol Hybrid Zoom Side Panel (otomatis mengikuti zoom tab browser 75%-130%, tombol Auto/Fix & +/-, Ctrl+Scroll & Ctrl+0)",
+    "v2.2.2: Side Panel selalu aktif (enabled: true), Modal Error Overlay (Akses Ditolak) dengan inert + disabled, serta Footer & Banner Auto-Update tetap aktif"
   ],
   "zip_download_url": "https://github.com/MYPo008/coretax-bulk-downloader/releases/latest/download/coretax-bulk-downloader.zip",
   "raw_base_url": "https://raw.githubusercontent.com/MYPo008/coretax-bulk-downloader/main/extension/",

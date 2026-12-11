@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coretax Bulk Downloader v2.2.4</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --panel-zoom: 1; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #f8fafc; }
+    .app-shell { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; zoom: var(--panel-zoom, 1); font-family: Segoe UI, Roboto, sans-serif; background: #f8fafc; color: #0f172a; }
+    .header { background: #1d2b53; color: #fff; padding: 10px 12px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; z-index: 40; }
+    .header-brand { flex: 1; min-width: 0; }
+    .header-title { font-weight: 800; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-sub { font-size: 10px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .zoom-ctrl { display: inline-flex; align-items: center; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 2px; gap: 2px; flex-shrink: 0; }
+    .zoom-btn { background: transparent; color: #e2e8f0; border-radius: 6px; padding: 2px 6px; font-size: 11px; font-weight: 800; line-height: 1.2; min-width: 20px; transition: background 0.15s ease, color 0.15s ease; }
+    .zoom-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .zoom-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .zoom-mode-btn { background: rgba(255, 255, 255, 0.14); color: #fff; border-radius: 6px; padding: 3px 6px; font-size: 10px; font-weight: 700; line-height: 1.2; min-width: 58px; text-align: center; white-space: nowrap; transition: background 0.15s ease; }
+    .zoom-mode-btn.is-auto { background: #0d9488; color: #fff; }
+    .zoom-mode-btn:hover { filter: brightness(1.1); }
+    .update-slot { flex-shrink: 0; position: relative; z-index: 40; display: flex; flex-direction: column; }
+    .workspace-shell { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .container { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; }
+    .box { border-radius: 10px; padding: 9px 10px; border: 1px solid #cbd5e1; background: #fff; }
+    .masa-box { background: #f0fdfa; border-color: #99f6e4; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin: 6px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    select, input[type=text] { width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 11.5px; }
+    select:disabled, input:disabled { opacity: 0.55; cursor: not-allowed; }
+    button { border: none; border-radius: 8px; padding: 8px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: #4f46e5; color: #fff; width: 100%; }
+    .btn-teal { background: #0d9488; color: #fff; width: 100%; }
+    .btn-red { background: #c94a4a; color: #fff; width: 100%; }
+    .btn-green { background: #059669; color: #fff; width: 100%; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .list { flex: 1; min-height: 120px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
+    .row-item { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; cursor: pointer; }
+    .row-item:hover { background: #f8fafc; }
+    .row-item:last-child { border-bottom: none; }
+    .row-meta { flex: 1; min-width: 0; }
+    .row-nomor { font-weight: 700; font-size: 12px; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-nama { font-size: 11px; font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .row-wp { font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .row-sub { font-size: 10px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .row-err { font-size: 10px; color: #b91c1c; font-weight: 600; margin-top: 2px; line-height: 1.3; }
+    .pill { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #f1f5f9; color: #475569; flex-shrink: 0; }
+    .pill.done { background: #dcfce7; color: #166534; }
+    .pill.downloading { background: #fef3c7; color: #92400e; }
+    .pill.error { background: #fee2e2; color: #991b1b; }
+    .search-row { display: grid; grid-template-columns: 1fr 100px; gap: 6px; }
+    .select-bar { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; padding: 5px 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .errlog-box { display: none; background: #fef2f2; border: 1px solid #fca5a5; border-radius: 8px; padding: 7px 9px; }
+    .errlog-box.show { display: block; }
+    .errlog-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .errlog-list { margin-top: 6px; max-height: 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .errlog-item { background: #fff; border: 1px solid #fecaca; border-radius: 6px; padding: 4px 6px; font-size: 10px; color: #7f1d1d; font-family: monospace; }
+    .errlog-btn { background: #fff; border: 1px solid #fca5a5; color: #991b1b; border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 700; }
+    .errlog-btn.danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .workspace { transition: filter 0.18s ease, opacity 0.18s ease; }
+    .workspace.locked { filter: blur(3px); opacity: 0.6; pointer-events: none; user-select: none; overflow: hidden; }
+    .guard-overlay { position: absolute; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .guard-overlay.show { display: flex; }
+    .guard-card { width: 100%; max-width: 316px; background: #fff; border: 1px solid #fecaca; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 42px rgba(15, 23, 42, 0.3); text-align: center; }
+    .guard-head { background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); border-bottom: 1px solid #fecaca; padding: 15px 14px 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .guard-icon-wrap { width: 42px; height: 42px; border-radius: 999px; background: #dc2626; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: 0 6px 14px rgba(220, 38, 38, 0.28); }
+    .guard-pill { font-size: 9.5px; font-weight: 800; letter-spacing: 0.7px; color: #991b1b; background: #fff; border: 1px solid #fca5a5; padding: 2px 9px; border-radius: 999px; text-transform: uppercase; }
+    .guard-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .guard-title { font-size: 14.5px; font-weight: 800; color: #7f1d1d; }
+    .guard-desc { font-size: 11.5px; line-height: 1.5; color: #334155; }
+    .guard-url { color: #991b1b; text-decoration: underline; word-break: break-all; }
+    .guard-note { font-size: 10.5px; line-height: 1.45; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 9px; }
+    .guard-cta { margin-top: 4px; padding: 10px 12px; font-size: 12px; background: #dc2626; color: #fff; width: 100%; transition: background 0.15s ease; }
+    .guard-cta:hover { background: #b91c1c; }
+    .update-banner { display: none; margin: 10px 12px 0; max-height: 240px; overflow-y: auto; background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; border-radius: 11px; padding: 11px 12px; font-size: 11.5px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(120, 53, 15, 0.08); }
+    .update-banner.show { display: block; }
+    .update-feedback { display: none; margin: 8px 12px 0; padding: 7px 10px; border-radius: 9px; font-size: 11px; font-weight: 700; align-items: center; justify-content: space-between; gap: 8px; }
+    .update-feedback.show { display: flex; }
+    .update-feedback.info { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .update-feedback.error { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+    .dl-notify { display: none; margin: 8px 12px 0; padding: 9px 11px; border-radius: 10px; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 1px solid #6ee7b7; color: #065f46; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.14); align-items: center; justify-content: space-between; gap: 8px; }
+    .dl-notify.show { display: flex; }
+    .dl-notify-title { font-size: 12px; font-weight: 800; color: #064e3b; }
+    .dl-notify-sub { font-size: 10.5px; color: #047857; margin-top: 1px; }
+    .footer-left { display: flex; align-items: center; gap: 6px; }
+    .btn-sound { display: inline-flex; align-items: center; justify-content: center; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; border-radius: 7px; padding: 3px 7px; font-size: 12px; line-height: 1.2; transition: all 0.15s ease; }
+    .btn-sound:hover { background: #d1fae5; border-color: #6ee7b7; }
+    .btn-sound.muted { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+    .btn-sound.muted:hover { background: #e2e8f0; }
+    .update-banner ul { margin: 6px 0 9px 16px; font-size: 11px; line-height: 1.45; color: #78350f; }
+    .update-banner li { margin-bottom: 2px; }
+    .update-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 6px; }
+    .btn-update-dir { background: #059669; color: #fff; font-size: 11.5px; padding: 8px 8px; border-radius: 8px; }
+    .btn-update-dir:hover { background: #047857; }
+    .btn-update-zip { background: #fff; color: #92400e; border: 1px solid #fcd34d; font-size: 11.5px; padding: 8px 8px; border-radius: 8px; }
+    .btn-update-zip:hover { background: #fef3c7; }
+    .update-progress { display: none; margin: 6px 0; }
+    .update-progress.show { display: block; }
+    .update-bar-bg { width: 100%; height: 6px; background: #fde68a; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .update-bar-fill { height: 100%; background: #059669; width: 0%; transition: width 0.2s ease; }
+    .update-warn { display: none; margin-top: 7px; padding: 8px 9px; background: #fef2f2; border: 1px solid #fca5a5; border-radius: 8px; color: #991b1b; font-size: 10.5px; line-height: 1.4; }
+    .update-warn.show { display: block; }
+    .footer { padding: 8px 12px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: #64748b; flex-shrink: 0; position: relative; z-index: 40; }
+    .ver-pill { background: #e2e8f0; color: #475569; font-family: monospace; font-weight: 700; font-size: 10.5px; padding: 3px 7px; border-radius: 6px; }
+    .footer-actions { display: flex; align-items: center; gap: 6px; }
+    .btn-footer-update { display: inline-flex; align-items: center; gap: 4px; background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; font-weight: 700; font-size: 11px; padding: 5px 9px; border-radius: 8px; transition: all 0.15s ease; }
+    .btn-footer-update:hover { background: #e0f2fe; border-color: #7dd3fc; }
+    .btn-footer-about { display: inline-flex; align-items: center; gap: 4px; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-weight: 700; font-size: 11px; padding: 5px 9px; border-radius: 8px; transition: all 0.15s ease; }
+    .btn-footer-about:hover { background: #e0e7ff; border-color: #a5b4fc; }
+    .about-overlay { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.62); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
+    .about-overlay.open { display: flex; }
+    .about-card { background: #fff; width: 100%; max-width: 600px; max-height: 92%; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.35); display: flex; flex-direction: column; }
+    .about-head { background: #1d2b53; color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .about-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: stretch; }
+    @media (min-width: 460px) { .about-grid { grid-template-columns: 1fr 225px; } }
+    .about-left { display: flex; flex-direction: column; gap: 10px; }
+    .dev-box { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 14px 12px; text-align: center; }
+    .desc-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; font-size: 12px; line-height: 1.55; color: #334155; flex: 1; }
+    .donasi-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .qr-wrap { background: #fff; border: 1px solid #fcd34d; border-radius: 12px; padding: 8px; margin: 8px 0; display: inline-flex; align-items: center; justify-content: center; }
+    .about-foot { padding: 10px 16px 14px; border-top: 1px solid #f1f5f9; display: flex; justify-content: flex-end; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+  <div class="header">
+    <img src="icons/icon48.png" alt="Logo" style="width:32px;height:32px;border-radius:8px;background:#fff;padding:2px;flex-shrink:0;" />
+    <div class="header-brand">
+      <div class="header-title">Coretax Bulk Downloader</div>
+      <div class="header-sub">All-in-One e-Faktur &bull; e-Bupot &bull; SPT</div>
+    </div>
+    <div class="zoom-ctrl" role="group" aria-label="Kontrol Zoom Side Panel">
+      <button id="btnZoomOut" type="button" class="zoom-btn" title="Perkecil tampilan Side Panel (Mode Manual)">&minus;</button>
+      <button id="btnZoomMode" type="button" class="zoom-mode-btn is-auto" title="Mode Auto: mengikuti zoom tab browser. Klik untuk kunci manual 100%.">Auto 100%</button>
+      <button id="btnZoomIn" type="button" class="zoom-btn" title="Perbesar tampilan Side Panel (Mode Manual)">+</button>
+    </div>
+  </div>
+  <div class="update-slot">
+    <div id="updateBanner" class="update-banner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+        <div>
+          <div id="updateTitle" style="font-weight:800;font-size:13px;color:#78350f;">&#128640; Update Tersedia!</div>
+          <div id="updateSub" style="font-size:10.5px;color:#92400e;margin-top:2px;">GitHub: MYPo008/coretax-bulk-downloader</div>
+        </div>
+        <button id="btnDismissUpdate" type="button" style="background:none;color:#92400e;padding:0 4px;font-size:16px;line-height:1;">&times;</button>
+      </div>
+      <ul id="updateChangelog"></ul>
+      <div id="updateProgress" class="update-progress">
+        <div id="updateProgressText" style="font-size:10.5px;font-weight:700;color:#065f46;">Memulai update...</div>
+        <div class="update-bar-bg"><div id="updateBarFill" class="update-bar-fill"></div></div>
+      </div>
+      <div id="updateDirWarn" class="update-warn">
+        <div>Folder yang dipilih belum berisi <b>manifest.json</b>. Pastikan Anda memilih folder Source Path ekstensi ini.</div>
+        <div style="display:flex;gap:6px;margin-top:6px;">
+          <button id="btnConfirmDirWrite" type="button" style="flex:1;background:#dc2626;color:#fff;padding:5px 7px;font-size:10.5px;border-radius:6px;">Tetap Tulis ke Folder Ini</button>
+          <button id="btnCancelDirWrite" type="button" style="flex:1;background:#fff;color:#7f1d1d;border:1px solid #fca5a5;padding:5px 7px;font-size:10.5px;border-radius:6px;">Batal</button>
+        </div>
+      </div>
+      <div class="update-actions">
+        <button id="btnDirectUpdate" type="button" class="btn-update-dir">&#9889; Update ke Folder</button>
+        <button id="btnZipUpdate" type="button" class="btn-update-zip">&#11015; Download ZIP</button>
+      </div>
+    </div>
+    <div id="updateFeedback" class="update-feedback" role="status" aria-live="polite">
+      <span id="updateFeedbackText"></span>
+      <button id="btnDismissFeedback" type="button" style="background:none;color:inherit;padding:0 2px;font-size:14px;line-height:1;">&times;</button>
+    </div>
+    <div id="dlNotifyBox" class="dl-notify" role="status" aria-live="assertive">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <span style="font-size:17px;line-height:1;flex-shrink:0;">&#9989;</span>
+        <div style="min-width:0;">
+          <div id="dlNotifyTitle" class="dl-notify-title">Download Massal Sukses!</div>
+          <div id="dlNotifySub" class="dl-notify-sub"></div>
+        </div>
+      </div>
+      <button id="btnDismissDlNotify" type="button" style="background:none;color:#065f46;padding:0 3px;font-size:15px;line-height:1;flex-shrink:0;">&times;</button>
+    </div>
+  </div>
+  <div class="workspace-shell">
+    <div id="mainWorkspace" class="container workspace">
+      <div class="box" style="background:#eef2ff;border-color:#c7d2fe;">
+        <div style="font-size:9.5px;font-weight:800;color:#4338ca;text-transform:uppercase;">Terdeteksi Otomatis</div>
+        <div id="ctxTitle" style="font-size:13px;font-weight:800;color:#0f172a;margin-top:2px;">Siap Memindai Coretax</div>
+      </div>
+      <div class="box masa-box">
+        <div style="font-size:11px;font-weight:800;color:#115e59;">&#128197; Download Per Masa (Auto-Split ZIP)</div>
+        <div class="grid-3">
+          <select id="masaBulan">
+            <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option>
+            <option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option>
+            <option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option>
+            <option value="Oktober" selected>Oktober</option><option value="November">November</option><option value="Desember">Desember</option>
+          </select>
+          <select id="masaTahun">
+            <option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
+          </select>
+          <select id="splitLimit">
+            <option value="50">50 / ZIP</option><option value="100" selected>100 / ZIP</option><option value="150">150 / ZIP</option>
+          </select>
+        </div>
+        <button id="btnDownloadMasa" type="button" class="btn-teal">&#9889; Download 1 Masa (Auto-Split ZIP)</button>
+      </div>
+      <button id="btnScan" type="button" class="btn-primary">Scan Halaman Aktif</button>
+      <div class="search-row">
+        <input id="searchInput" type="text" placeholder="Cari Nomor / Nama / WP / Masa..." />
+        <select id="delaySelect" title="Jeda antar dokumen">
+          <option value="800">0.8 detik</option>
+          <option value="1200">1.2 detik</option>
+          <option value="1500" selected>1.5 detik</option>
+          <option value="2500">2.5 detik</option>
+        </select>
+      </div>
+      <div class="select-bar">
+        <label style="display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;">
+          <input type="checkbox" id="checkAll" />
+          <span>Pilih Semua (<span id="countLabel">0/0</span>)</span>
+        </label>
+        <span style="font-size:10px;color:#64748b;">Halaman Aktif</span>
+      </div>
+      <div id="rowList" class="list">
+        <div style="padding:18px;text-align:center;color:#64748b;font-size:11.5px;">Buka halaman <b>Faktur Pajak</b>, <b>e-Bupot</b>, atau <b>SPT</b> di Coretax lalu klik <b>Scan Halaman Aktif</b>.</div>
+      </div>
+      <div id="errLogBox" class="errlog-box">
+        <div class="errlog-head">
+          <button id="btnToggleErrLog" type="button" style="background:none;color:#991b1b;padding:0;font-size:11px;font-weight:800;">&#9888; Catatan Error (<span id="errLogCount">0</span>) <span id="errLogArrow">&#9662;</span></button>
+          <div style="display:flex;gap:4px;">
+            <button id="btnCopyErrLog" type="button" class="errlog-btn">Salin</button>
+            <button id="btnExportErrLog" type="button" class="errlog-btn">.TXT</button>
+            <button id="btnClearErrLog" type="button" class="errlog-btn danger">Hapus</button>
+          </div>
+        </div>
+        <div id="errLogList" class="errlog-list"></div>
+      </div>
+      <div id="statusBar" style="font-size:11px;color:#475569;text-align:center;padding:5px 8px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;">Memeriksa halaman Coretax...</div>
+      <div style="display:flex;gap:6px;">
+        <div class="grid-2" style="flex:1;">
+          <button id="btnDlIndiv" type="button" class="btn-red" disabled>Download Massal Terpilih</button>
+          <button id="btnDlZip" type="button" class="btn-green" disabled>Download Massal Jadikan ZIP</button>
+        </div>
+        <button id="btnStop" type="button" class="btn-amber" style="display:none;">Stop</button>
+      </div>
+    </div>
+    <div id="urlGuardModal" class="guard-overlay" role="dialog" aria-modal="true" aria-labelledby="guardModalTitle" aria-hidden="true">
+      <div class="guard-card">
+        <div class="guard-head">
+          <div class="guard-icon-wrap" aria-hidden="true">&#128274;</div>
+          <div class="guard-pill">Modal Error &bull; Akses Ditolak</div>
+        </div>
+        <div class="guard-body">
+          <div id="guardModalTitle" class="guard-title">Akses Ditolak</div>
+          <p class="guard-desc">Fitur downloader hanya dapat digunakan saat Anda berada di halaman <b class="guard-url">https://coretaxdjp.pajak.go.id/</b>.</p>
+          <div class="guard-note">Seluruh tombol &amp; input di area kerja dikunci otomatis. Anda tetap dapat mengecek update atau membuka <b>About Us</b> pada footer.</div>
+          <button id="btnOpenCoretax" type="button" class="guard-cta">Buka Coretax DJP Sekarang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="footer-left">
+      <span class="ver-pill">v2.2.4</span>
+      <button id="btnToggleSound" type="button" class="btn-sound" title="Suara Notifikasi Aktif (klik untuk bisukan)">&#128266;</button>
+    </div>
+    <div class="footer-actions">
+      <button id="btnCheckUpdate" type="button" class="btn-footer-update">&#8635; Cek Update</button>
+      <button id="btnAboutUs" type="button" class="btn-footer-about">&#9432; About Us</button>
+    </div>
+  </div>
+  <div id="aboutModal" class="about-overlay">
+    <div class="about-card">
+      <div class="about-head">
+        <div>
+          <div style="font-weight:800;font-size:14px;">Informasi Aplikasi &amp; Pencipta</div>
+          <div style="font-size:11px;color:#cbd5e1;">Coretax Bulk Downloader</div>
+        </div>
+        <button id="btnCloseAboutX" type="button" style="background:none;color:#fff;font-size:20px;padding:0 4px;">&times;</button>
+      </div>
+      <div class="about-body">
+        <div class="about-grid">
+          <div class="about-left">
+            <div class="dev-box">
+              <div style="font-size:10px;font-weight:800;color:#4f46e5;text-transform:uppercase;letter-spacing:0.6px;">DEVELOPER</div>
+              <div style="font-size:15px;font-weight:800;color:#0f172a;margin-top:4px;line-height:1.45;">Create By<br/><a href="https://www.facebook.com/mikoyakobpontoh" target="_blank" rel="noopener noreferrer" style="color:#4338ca;text-decoration:underline;">Miko Yakob Pontoh</a></div>
+            </div>
+            <div class="desc-box">
+              <p style="margin-bottom:8px;"><b>Versi:</b> 2.2.4</p>
+              <p><b>Deskripsi:</b> Tools Chrome Extension All-in-One untuk 8 modul Coretax (Faktur Pajak Masukan/Keluaran, BPPU, BP21, BP26, BP A1, BP A2, dan SPT), memilih data dengan Checkbox, Download Massal &amp; Download Per Masa Auto-Split ZIP.</p>
+            </div>
+          </div>
+          <div class="donasi-box">
+            <div style="font-size:12px;font-weight:800;color:#78350f;">&#9749; Dukung &amp; Donasi</div>
+            <div style="font-size:10.5px;color:#92400e;margin-top:3px;">Scan QRIS untuk donasi sukarela:</div>
+            <div class="qr-wrap">
+              <img src="icons/qris-donasi.png" alt="QRIS Donasi Sheenicy Comp" style="width:155px;height:155px;object-fit:contain;display:block;" />
+            </div>
+            <div style="font-size:12px;font-weight:800;color:#0f172a;">Sheenicy Comp</div>
+            <div style="font-size:10px;font-family:monospace;color:#64748b;margin-top:2px;">NMID: ID1023266716829</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-foot">
+        <button id="btnCloseAbout" type="button" class="btn-primary" style="width:auto;padding:8px 16px;">Tutup Informasi</button>
+      </div>
+    </div>
+  </div>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
