@@ -7,7 +7,7 @@
     "v2.2.1: Pemulihan struktur lengkap sidepanel.html + Modal About Us 2 kolom di footer",
     "v2.2.0: Fitur Download Per Masa (Auto-Pagination, Auto-Split 100 PDF/ZIP + Cool-down 6 dtk & Checkpoint Resume)"
   ],
-  "zip_download_url": "https://github.com/MYPo008/coretax-bulk-downloader/releases/latest/download/coretax-bulk-downloader-v2.2.1.zip",
+  "zip_download_url": "https://github.com/MYPo008/coretax-bulk-downloader/releases/latest/download/coretax-bulk-downloader.zip",
   "raw_base_url": "https://raw.githubusercontent.com/MYPo008/coretax-bulk-downloader/main/extension/",
   "files": [
     "manifest.json",
