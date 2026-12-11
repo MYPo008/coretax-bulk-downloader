@@ -1,22 +1,23 @@
 {
-  "version": "2.1.1",
-  "release_date": "2026-12-10",
+  "version": "2.2.0",
+  "release_date": "2026-12-11",
   "changelog": [
-    "Dukungan Auto-Detect 8 Modul Coretax (Faktur Masukan/Keluaran, BPPU, BP21, BP26, BP A1, BP A2, SPT)",
-    "Sistem Auto-Update otomatis via GitHub (Notifikasi + 1-Klik Update langsung ke folder user)",
-    "Tampilan Native Chrome Side Panel & Modal Informasi 2 kolom + QRIS Donasi"
+    "v2.2.0: Fitur Baru Download Per Masa (Auto-Pagination & Smart Filter Adapter untuk 8 Modul)",
+    "v2.2.0: Auto-Split 100 PDF per ZIP + Memory Flush + Cool-down 6 detik antar Part",
+    "v2.2.0: Sistem Checkpoint & Auto-Resume otomatis jika proses terhenti",
+    "v2.2.0: Selektor presisi RPP Dropdown (.p-paginator) & Tombol Next (.p-paginator-icon.pi.pi-angle-right)"
   ],
-  "zip_download_url": "https://github.com/MYPo008/coretax-bulk-downloader/releases/latest/download/coretax-bulk-downloader.zip",
+  "zip_download_url": "https://github.com/MYPo008/coretax-bulk-downloader/releases/latest/download/coretax-bulk-downloader-v2.2.0.zip",
   "raw_base_url": "https://raw.githubusercontent.com/MYPo008/coretax-bulk-downloader/main/extension/",
   "files": [
     "manifest.json",
+    "main-hook.js",
     "background.js",
     "content.js",
     "content.css",
     "sidepanel.html",
     "sidepanel.js",
     "UPDATE_ADDON.bat",
-    "README.txt",
     "icons/icon16.png",
     "icons/icon48.png",
     "icons/icon128.png",
